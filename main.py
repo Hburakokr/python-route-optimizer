@@ -75,31 +75,22 @@ for i in range(baglanti_sayisi):
         print("Hata: Ücret ve süre negatif olamaz!")
         exit()
 
-    ulasim_turu = input(
-        "Ulaşım türü (Otobüs/Metro/Tramvay): "
-    ).strip().lower()
+    ulasim_turu = input("Ulaşım türü (Otobüs/Metro/Tramvay): ").strip().lower()
 
     if ulasim_turu not in ["otobüs", "metro", "tramvay"]:
         print("Hata: Geçersiz ulaşım türü!")
         exit()
 
-    graf[baslangic][varis] = {
-        "ucret": ucret,
-        "sure": sure,
-        "ulasim": ulasim_turu
-    }
+    graf[baslangic][varis] = {"ucret": ucret, "sure": sure, "ulasim": ulasim_turu}
 
-    graf[varis][baslangic] = {
-        "ucret": ucret,
-        "sure": sure,
-        "ulasim": ulasim_turu
-    }
+    graf[varis][baslangic] = {"ucret": ucret, "sure": sure, "ulasim": ulasim_turu}
 
 # BAĞLANTISIZ DURAK KONTROLÜ
 for durak in graf:
     if not graf[durak]:
         print("Hata:", durak, "durağının hiçbir bağlantısı yok!")
         exit()
+
 
 # ROTA DETAYLARI
 def rota_detaylari_hesapla(rota, graf):
@@ -182,24 +173,23 @@ if tercih not in ["1", "2", "3"]:
 
 
 # ALGORİTMALARI ÇALIŞTIR
-ekonomik_rotalar, ekonomik_ucret = dijkstra(
-    graf, baslangic, varis, "ucret"
-)
+ekonomik_rotalar, ekonomik_ucret = dijkstra(graf, baslangic, varis, "ucret")
 
-hizli_rotalar, en_kisa_sure = dijkstra(
-    graf, baslangic, varis, "sure"
-)
+hizli_rotalar, en_kisa_sure = dijkstra(graf, baslangic, varis, "sure")
 
 aktarmasiz_rotalar = bfs(graf, baslangic, varis)
-print("BFS TEST:", aktarmasiz_rotalar)
 if not ekonomik_rotalar and not hizli_rotalar and not aktarmasiz_rotalar:
     print("Hata: Bu iki durak arasında ulaşım rotası bulunamadı!")
     exit()
 
+
 def rota_bilgilerini_getir(rota, graf):
-    ucret, sure, durak, aktarma = rota_bilgilerini_getir(rota, graf)
+    ucret = rota_ucreti_hesapla(rota, graf)
+    sure = rota_suresi_hesapla(rota, graf)
+    durak, aktarma = rota_detaylari_hesapla(rota, graf)
 
     return ucret, sure, durak, aktarma
+
 
 def rotalari_yazdir(rotalar, graf):
     print(f"{len(rotalar)} alternatif rota bulundu.")
@@ -213,6 +203,7 @@ def rotalari_yazdir(rotalar, graf):
 
         print(f"\n{i}) {' -> '.join(rota)}")
         print(f"   {ucret} TL | {sure} dk | {durak} durak | {aktarma} aktarma")
+
 
 # SONUÇLAR
 print("\n========== ROTA SONUÇLARI ==========")
@@ -271,5 +262,3 @@ else:
     print("Uygun rota bulunamadı.")
 
 print("\n========================================")
-
-        
