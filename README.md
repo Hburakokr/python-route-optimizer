@@ -22,9 +22,9 @@ This project was developed to improve my Python programming and algorithmic prob
 
 ## How to Run
 
-```bash
-python main3.py
-```
+Make sure Python is installed, then run the following command in the project directory:
+python main.py
+
 
 ## Author
 
